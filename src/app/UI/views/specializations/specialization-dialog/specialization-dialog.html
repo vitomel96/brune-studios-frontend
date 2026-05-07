@@ -1,0 +1,17 @@
+<h2 mat-dialog-title>
+  {{ isEdit ? 'Editar especializacion' : 'Nueva especializacion' }}
+</h2>
+
+<form [formGroup]="form" mat-dialog-content>
+  <mat-form-field appearance="outline" class="w-100">
+    <mat-label>Nombre</mat-label>
+    <input matInput formControlName="name">
+  </mat-form-field>
+</form>
+
+<div mat-dialog-actions align="end">
+  <button mat-button (click)="close()">Cancelar</button>
+  <button mat-raised-button color="primary" [disabled]="form.invalid" (click)="save()">
+    Guardar
+  </button>
+</div>

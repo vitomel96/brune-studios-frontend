@@ -1,0 +1,229 @@
+<h2 mat-dialog-title>
+  {{ isEditMode ? 'Editar cita' : 'Nueva cita' }}
+</h2>
+
+<form
+  [formGroup]="form"
+  mat-dialog-content
+  style="display:grid; gap:16px;"
+>
+
+  <!-- CLIENTE -->
+  <mat-form-field appearance="outline" class="w-100">
+    <mat-label>Cliente</mat-label>
+
+    <input
+      matInput
+      placeholder="Buscar por nombre o teléfono"
+      [formControl]="clientSearchControl"
+      [matAutocomplete]="clientAuto"
+      [readonly]="!!data?.client"
+    >
+
+    <mat-icon matSuffix>search</mat-icon>
+
+    <mat-autocomplete
+      #clientAuto="matAutocomplete"
+      [displayWith]="displayClient"
+      autoActiveFirstOption
+      (optionSelected)="reloadSlots()"
+    >
+      <mat-option
+        *ngFor="let c of filteredClients"
+        [value]="c"
+      >
+        <div style="display:flex; flex-direction:column; line-height:1.2;">
+          <strong>
+            {{ c.name }} {{ c.last_name }}
+          </strong>
+
+          <small>
+            📞 {{ c.phone || 'Sin teléfono' }}
+          </small>
+        </div>
+      </mat-option>
+    </mat-autocomplete>
+  </mat-form-field>
+
+  <!-- FECHA -->
+  <mat-form-field appearance="outline" class="w-100">
+    <mat-label>Fecha</mat-label>
+
+    <input
+      matInput
+      [matDatepicker]="picker"
+      formControlName="date"
+      (dateChange)="reloadSlots()"
+    >
+
+    <mat-datepicker-toggle
+      matSuffix
+      [for]="picker">
+    </mat-datepicker-toggle>
+
+    <mat-datepicker #picker></mat-datepicker>
+  </mat-form-field>
+
+  <!-- SERVICIO -->
+  <mat-form-field appearance="outline" class="w-100">
+    <mat-label>Servicio</mat-label>
+
+    <input
+      matInput
+      placeholder="Buscar servicio"
+      [formControl]="serviceSearchControl"
+      [matAutocomplete]="serviceAuto"
+    >
+
+    <mat-icon matSuffix>search</mat-icon>
+
+    <mat-autocomplete
+      #serviceAuto="matAutocomplete"
+      [displayWith]="displayService"
+      autoActiveFirstOption
+      (optionSelected)="reloadSlots()"
+    >
+      <mat-option
+        *ngFor="let s of filteredServices"
+        [value]="s"
+        [disabled]="!stylistMeetsServiceRequirements(s)"
+      >
+        {{ s.name }}
+        •
+        {{ s.duration_estimated || s.duration }} min
+        <span *ngIf="!stylistMeetsServiceRequirements(s)">
+          — {{ getServiceRequirementMessage(s) }}
+        </span>
+      </mat-option>
+    </mat-autocomplete>
+  </mat-form-field>
+
+  <!-- STYLIST -->
+  <mat-form-field appearance="outline" class="w-100">
+    <mat-label>Stylist</mat-label>
+
+    <input
+      matInput
+      placeholder="Buscar stylist"
+      [formControl]="stylistSearchControl"
+      [matAutocomplete]="stylistAuto"
+    >
+
+    <mat-icon matSuffix>search</mat-icon>
+
+    <mat-autocomplete
+      #stylistAuto="matAutocomplete"
+      [displayWith]="displayStylist"
+      autoActiveFirstOption
+      (optionSelected)="reloadSlots()"
+    >
+      <mat-option
+        *ngFor="let s of filteredStylists"
+        [value]="s"
+      >
+        {{ s.name }} {{ s.last_name }}
+      </mat-option>
+    </mat-autocomplete>
+  </mat-form-field>
+
+  <!-- INFO SERVICIO -->
+  <div
+    *ngIf="selectedService"
+    style="
+      padding:14px;
+      border-radius:14px;
+      background:#f7efe9;
+      color:#5b4339;
+      display:grid;
+      gap:6px;
+    "
+  >
+    <strong>{{ selectedService.name }}</strong>
+
+    <span>{{ getPricingLabel(selectedService) }}</span>
+
+    <span>{{ getCompletionLabel(selectedService) }}</span>
+
+    <span>
+      Bloque real en agenda:
+      {{ getTotalBlockMinutes(selectedService) }} min
+      ({{ selectedService.buffer_before || 0 }} antes +
+      {{ getServiceDuration(selectedService) }} servicio +
+      {{ selectedService.buffer_after || 0 }} después)
+    </span>
+
+    <span *ngIf="selectedService.allow_parallel_process">
+      Este servicio admite gestión paralela durante tiempos de espera.
+    </span>
+  </div>
+
+  <!-- HORARIO -->
+  <mat-form-field appearance="outline" class="w-100">
+    <mat-label>Hora inicio</mat-label>
+
+    <mat-select formControlName="start_time">
+
+      <mat-option
+        *ngIf="availableSlots.length === 0"
+        disabled
+      >
+        Sin horarios disponibles
+      </mat-option>
+
+<mat-option *ngFor="let slot of availableSlots" [value]="slot">
+  {{ formatToAmPm(slot) }}
+</mat-option>
+
+    </mat-select>
+  </mat-form-field>
+
+  <!-- FIN -->
+  <div
+    *ngIf="calculatedEndTime"
+    style="
+      padding:12px 14px;
+      border-radius:12px;
+      background:#fffaf5;
+      color:#7b584c;
+    "
+  >
+    <div>
+      Fin estimado del servicio:
+      <strong>{{ calculatedEndTime }}</strong>
+    </div>
+
+    <div>
+      Liberación estimada de agenda:
+      <strong>{{ calculatedReleaseTime }}</strong>
+    </div>
+  </div>
+
+  <!-- NOTAS -->
+  <mat-form-field appearance="outline" class="w-100">
+    <mat-label>Notas</mat-label>
+
+    <textarea
+      matInput
+      rows="3"
+      formControlName="notes"
+    ></textarea>
+  </mat-form-field>
+
+</form>
+
+<div mat-dialog-actions align="end">
+
+  <button mat-button (click)="close()">
+    Cancelar
+  </button>
+
+  <button
+    mat-raised-button
+    color="primary"
+    [disabled]="form.invalid"
+    (click)="save()"
+  >
+    Guardar
+  </button>
+
+</div>

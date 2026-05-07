@@ -1,0 +1,200 @@
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.detail-dialog {
+  padding: 20px 40px;
+}
+
+.client-info {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.actions button {
+  border-radius: 10px;
+  padding: 8px 16px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s ease;
+}
+
+.btn-remember {
+  background: #3b82f6 !important;
+  color: white !important;
+}
+
+.btn-remember:hover {
+  background: #2563eb !important;
+  transform: translateY(-1px);
+}
+
+.btn-whatsapp {
+  border: 1px solid #25d366 !important;
+  color: #25d366 !important;
+}
+
+.btn-whatsapp mat-icon {
+  color: #25d366;
+}
+
+.btn-whatsapp:hover {
+  background: #25d366 !important;
+  color: white !important;
+}
+
+.btn-whatsapp:hover mat-icon {
+  color: white;
+}
+
+.avatar {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  background: #b87459;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 18px;
+}
+
+.name {
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.email {
+  font-size: 13px;
+  color: #777;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.dialog-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.card {
+  background: #f8f3ef;
+  padding: 14px;
+  border-radius: 12px;
+  transition: 0.2s;
+}
+
+.card:hover {
+  background: #f2ebe6;
+}
+
+.card.full {
+  grid-column: span 2;
+}
+
+.card h4 {
+  font-size: 15px;
+  color: #666;
+  margin-bottom: 5px;
+}
+
+.price {
+  font-weight: 600;
+  color: #333;
+}
+
+.status {
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.pending {
+  background: #fff3e0;
+  color: #fb8c00;
+}
+
+.confirmed {
+  background: #e9f5ff;
+  color: #2c6ca3;
+}
+
+.in_progress {
+  background: #efe7ff;
+  color: #6d44a3;
+}
+
+.pending_closure {
+  background: #fff1e8;
+  color: #b35d2f;
+}
+
+.completed {
+  background: #e8f5e9;
+  color: #2e7d32;
+}
+
+.cancelled {
+  background: #ffebee;
+  color: #c62828;
+}
+
+.closure-alert {
+  margin-top: 18px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #fff7ed;
+  color: #9a5d35;
+  line-height: 1.4;
+}
+
+.closure-form {
+  margin-top: 18px;
+  padding: 18px;
+  border-radius: 16px;
+  background: #fcfaf8;
+  border: 1px solid #eadfd7;
+}
+
+.closure-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.price-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #f7efe9;
+  color: #6e4e42;
+}
+
+.closure-actions {
+  display: flex;
+  justify-content: flex-end;
+}

@@ -1,1 +1,60 @@
-/* You can add global styles to this file, and also import other style files */
+@use '@angular/material' as mat;
+
+html {
+  @include mat.theme((
+    color: (
+      primary: mat.$rose-palette,
+      tertiary: mat.$red-palette,
+    ),
+    typography: Roboto,
+    density: 0,
+  ));
+}
+
+:root {
+  --bg-base: #f6f0eb;
+  --bg-soft: #fffaf6;
+  --surface: #fffdfb;
+  --surface-strong: #f3e7de;
+  --text-strong: #34231f;
+  --text-soft: #7a6760;
+  --line-soft: #e7d6ca;
+  --primary-color: #b56a6a;
+  --secondary-color: #d6947b;
+  --accent-color: #7f8f7a;
+  --success-color: #6c8c73;
+  --shadow-soft: 0 18px 45px rgba(83, 53, 46, 0.08);
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  color-scheme: light;
+  background:
+    radial-gradient(circle at top left, rgba(214, 148, 123, 0.16), transparent 30%),
+    radial-gradient(circle at top right, rgba(181, 106, 106, 0.12), transparent 24%),
+    linear-gradient(180deg, #f9f3ef 0%, #f6f0eb 45%, #f3ece6 100%);
+  color: var(--text-strong);
+  font: var(--mat-sys-body-medium);
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+}
+
+button[color="primary"],
+.mat-mdc-raised-button.mat-primary {
+  color: #fff !important;
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  box-shadow: 0 12px 24px rgba(181, 106, 106, 0.25);
+}
+
+.mat-mdc-outlined-button:not(:disabled) {
+  border-color: rgba(181, 106, 106, 0.28) !important;
+}
+
+.mat-mdc-card {
+  background: rgba(255, 253, 251, 0.92) !important;
+  box-shadow: var(--shadow-soft) !important;
+}

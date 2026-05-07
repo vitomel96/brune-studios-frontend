@@ -1,0 +1,154 @@
+.hero-container {
+  position: relative;
+  min-height: 100vh;
+  background:
+    linear-gradient(150deg, rgba(61, 42, 40, 0.88), rgba(103, 74, 67, 0.78)),
+    url('/barber-hero.jpg') center/cover no-repeat;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at top, rgba(214, 148, 123, 0.18), transparent 28%),
+    linear-gradient(180deg, rgba(33, 22, 21, 0.24), rgba(33, 22, 21, 0.48));
+}
+
+.text-white {
+  color: #fff !important;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 20px;
+  width: 100%;
+  max-width: 560px;
+}
+
+.brand h1 {
+  font-size: 34px;
+  letter-spacing: 0.18em;
+  font-weight: 700;
+  color: #fff8f4;
+}
+
+.subtitle {
+  display: block;
+  margin-top: 8px;
+  font-size: 13px;
+  letter-spacing: 0.18em;
+  color: #f4c8b5;
+  margin-bottom: 36px;
+}
+
+.loyalty-card {
+  background: rgba(255, 251, 247, 0.12);
+  backdrop-filter: blur(14px);
+  padding: 40px 30px;
+  border-radius: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #fff8f4;
+  box-shadow: 0 30px 60px rgba(25, 14, 13, 0.2);
+}
+
+.gold-btn {
+  width: 100%;
+  margin-top: 20px;
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  color: #fff !important;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.points-section {
+  margin-top: 30px;
+}
+
+.points-number {
+  font-size: 60px;
+  font-weight: bold;
+  color: #ffd8c5;
+}
+
+.points-label {
+  letter-spacing: 0.22em;
+  font-size: 12px;
+  opacity: 0.76;
+  margin-top: 20px;
+  margin-bottom: 20px;
+}
+
+.rewards-section {
+  margin-top: 24px;
+}
+
+.reward-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  padding: 14px;
+  margin-bottom: 12px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.reward-card.disabled {
+  opacity: 0.42;
+}
+
+.reward-name {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.reward-points {
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+.code-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.code-box {
+  background: linear-gradient(135deg, rgba(255, 248, 244, 0.14), rgba(255, 255, 255, 0.06));
+  color: #fff4ee;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  padding: 14px 22px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 0 20px rgba(214, 148, 123, 0.14);
+}
+
+.copy-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #fff4ee;
+  transition: 0.3s ease;
+}
+
+.copy-btn:hover {
+  background: rgba(214, 148, 123, 0.34);
+  color: white;
+  transform: scale(1.05);
+}
+
+.copied-text {
+  display: block;
+  margin-top: 10px;
+  color: #ffd8c5;
+  font-weight: 500;
+}

@@ -1,0 +1,162 @@
+<div class="detail-dialog">
+  <div mat-dialog-content class="dialog-content">
+    <div class="dialog-header">
+      <h2 class="dialog-title">Detalle de cita</h2>
+
+      <button
+        mat-icon-button
+        mat-dialog-close
+        style="border: none; background: none; cursor: pointer;">
+        <mat-icon>close</mat-icon>
+      </button>
+    </div>
+
+    <div class="header">
+      <div class="client-info">
+        <div class="avatar">
+          {{ data.client.name.charAt(0) }}
+        </div>
+
+        <div>
+          <div class="name">
+            {{ data.client.name }} {{ data.client.last_name }}
+          </div>
+          <div class="email">
+            {{ data.client.email }}
+          </div>
+        </div>
+      </div>
+
+      <span class="status" [ngClass]="data.status.toLowerCase()">
+        {{ getStatusLabel() }}
+      </span>
+    </div>
+
+    <div class="info-grid">
+      <div class="card">
+        <h4>Contacto</h4>
+        <p>{{ data.client.phone }}</p>
+      </div>
+
+      <div class="card">
+        <h4>Stylist</h4>
+        <p>{{ getStylistName() }}</p>
+      </div>
+
+      <div class="card">
+        <h4>Servicio</h4>
+        <p>{{ data.service.name }}</p>
+        <span class="price">
+          ${{ (data.final_price ?? data.estimated_price ?? data.price ?? 0) | number:'1.2-2' }}
+        </span>
+      </div>
+
+      <div class="card">
+        <h4>Fecha</h4>
+        <p>{{ data.date }}</p>
+   <p>{{ formatHour(data.hour) }}</p>
+      </div>
+
+      <div class="card">
+        <h4>Tiempo servicio</h4>
+        <p>{{ data.estimated_duration ?? data.duration }} minutos</p>
+      </div>
+
+      <div class="card">
+        <h4>Agenda total</h4>
+        <p>
+          {{ (data.estimated_duration ?? data.duration ?? 0) + (data.buffer_before ?? 0) + (data.buffer_after ?? 0) }} min
+        </p>
+      </div>
+
+      <div class="card full" *ngIf="data.completion_mode || data.pricing_mode">
+        <h4>Cierre y cobro</h4>
+        <p>Precio: {{ data.pricing_mode || 'FIXED' }}</p>
+        <p>Cierre: {{ data.completion_mode || 'AUTO' }}</p>
+        <p *ngIf="data.pending_closure_since">Pendiente desde: {{ data.pending_closure_since | date:'short' }}</p>
+        <p *ngIf="data.payment_method">Pago: {{ data.payment_method }}</p>
+      </div>
+
+      <div class="card full" *ngIf="data.notes || data.closure_notes">
+        <h4>Notas</h4>
+        <p *ngIf="data.notes">{{ data.notes }}</p>
+        <p *ngIf="data.closure_notes">{{ data.closure_notes }}</p>
+      </div>
+    </div>
+
+    <div class="closure-alert" *ngIf="data.status === appointmentStatus.PENDING_CLOSURE">
+      Esta cita sigue pendiente de cierre. Antes de cerrar caja deberias confirmar valor final, extras, descuentos, tiempo real y metodo de pago.
+    </div>
+
+    <form
+      *ngIf="data.status === appointmentStatus.PENDING_CLOSURE"
+      [formGroup]="closureForm"
+      class="closure-form">
+      <div class="closure-grid">
+        <mat-form-field appearance="outline">
+          <mat-label>Duracion real (min)</mat-label>
+          <input matInput type="number" formControlName="final_duration">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Metodo de pago</mat-label>
+          <mat-select formControlName="payment_method">
+            <mat-option *ngFor="let method of paymentMethods" [value]="method.value">
+              {{ method.label }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Extras</mat-label>
+          <input matInput type="number" formControlName="extra_charges">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Descuento</mat-label>
+          <input matInput type="number" formControlName="discount_amount">
+        </mat-form-field>
+      </div>
+
+      <div class="price-summary">
+        <span>Valor sugerido: <strong>${{ suggestedFinalPrice | number:'1.2-2' }}</strong></span>
+        <button type="button" mat-stroked-button (click)="applySuggestedPrice()">
+          Usar sugerido
+        </button>
+      </div>
+
+      <mat-form-field appearance="outline" class="w-100">
+        <mat-label>Valor final cobrado</mat-label>
+        <input matInput type="number" formControlName="final_price">
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="w-100">
+        <mat-label>Notas de cierre</mat-label>
+        <textarea matInput rows="3" formControlName="closure_notes"></textarea>
+      </mat-form-field>
+
+      <div class="closure-actions">
+        <button
+          type="button"
+          mat-raised-button
+          color="primary"
+          [disabled]="closureForm.invalid || isSaving"
+          (click)="saveClosure()">
+          Guardar y cerrar cita
+        </button>
+      </div>
+    </form>
+
+    <div class="actions" *ngIf="data.status === appointmentStatus.PENDING || data.status === appointmentStatus.CONFIRMED">
+      <button mat-raised-button color="primary" class="btn-remember" (click)="recordarCita()">
+        <mat-icon>content_copy</mat-icon>
+        Recordar
+      </button>
+
+      <button mat-stroked-button class="btn-whatsapp" (click)="abrirWhatsApp()">
+        <mat-icon>chat_bubble</mat-icon>
+        WhatsApp
+      </button>
+    </div>
+  </div>
+</div>

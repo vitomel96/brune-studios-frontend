@@ -1,0 +1,71 @@
+<div class="services-container">
+  <div class="header">
+    <div>
+      <h2>Servicios</h2>
+      <p class="subtitle">Configura precio, cierre y ocupacion real de agenda</p>
+    </div>
+
+    <button mat-raised-button color="primary" (click)="openCreateDialog()">
+      <mat-icon>add</mat-icon>
+      Nuevo Servicio
+    </button>
+  </div>
+
+  <div class="services-grid">
+    <div class="service-card" *ngFor="let s of services">
+      <div class="top">
+        <div>
+          <h3>{{ s.name }}</h3>
+          <span class="desc">{{ getPricingLabel(s) }} • {{ getCompletionLabel(s) }}</span>
+        </div>
+
+        <button mat-icon-button color="primary" (click)="openEditDialog(s)">
+          <mat-icon>build</mat-icon>
+        </button>
+      </div>
+
+      <div class="info">
+        <span>{{ s.duration_estimated || s.duration }} min servicio</span>
+        <span>{{ s.pricing_mode === 'QUOTE' ? 'Cotizar' : ('$' + (s.price | number)) }}</span>
+        <span>{{ s.earning_points || 0 }} pts</span>
+      </div>
+
+      <div class="service-meta">
+        <span>Bloque agenda: {{ getTotalBlock(s) }} min</span>
+        <span>Buffers: {{ s.buffer_before || 0 }} / {{ s.buffer_after || 0 }} min</span>
+      </div>
+
+      <div class="service-meta">
+        <span>Comision stylist: ${{ getCommission(s) | number }}</span>
+      </div>
+
+      <div class="service-meta" *ngIf="s.specializations?.length">
+        <span>Requiere: {{ getSpecializations(s) }}</span>
+      </div>
+
+      <div class="service-tags">
+        <span class="tag warm">{{ getPricingLabel(s) }}</span>
+        <span class="tag soft">{{ getCompletionLabel(s) }}</span>
+        <span class="tag olive" *ngIf="s.allow_parallel_process">Proceso paralelo</span>
+      </div>
+
+      <div class="progress">
+        Popularidad
+        <div class="bar" style="margin-top: 10px;">
+          <div class="fill" [style.width.%]="s.popularity || 0"></div>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-block">
+          <span>Citas/mes</span>
+          <span>{{ s.appointmentsMonth || 0 }}</span>
+        </div>
+        <div class="stat-block">
+          <span>Ingresos</span>
+          <span class="price-color">${{ s.monthlyRevenue || 0 | currency:'COP ':'symbol' }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,56 @@
+/* Reset básico */
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+}
+
+/* Contenedor principal del dashboard */
+mat-sidenav-container {
+  height: 100vh;
+}
+
+/* Sidebar */
+mat-sidenav {
+  width: 240px;
+}
+
+/* Toolbar */
+mat-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+/* Utilidades simples */
+.h-screen {
+  height: 100vh;
+}
+
+.p-3 {
+  padding: 1rem;
+}
+
+.p-4 {
+  padding: 1.5rem;
+}
+
+/* Grid responsive */
+.grid {
+  display: grid;
+}
+
+.grid-cols-1 {
+  grid-template-columns: repeat(1, 1fr);
+}
+.w-25{
+    width: 25%;
+}
+.gap-4 {
+  gap: 1rem;
+}
+
+@media (min-width: 768px) {
+  .md\:grid-cols-4 {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

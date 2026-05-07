@@ -1,0 +1,14 @@
+<div class="container">
+
+  <div class="toolbar">
+    <select [(ngModel)]="selectedStylistId" (ngModelChange)="onStylistChange($event)">
+      <option value="" disabled selected>Seleccione stylist</option>
+      <option *ngFor="let stylist of stylists" [value]="stylist.id">
+        {{ stylist.name }}
+      </option>
+    </select>
+  </div>
+
+  <full-calendar #calendar [options]="calendarOptions"></full-calendar>
+
+</div>

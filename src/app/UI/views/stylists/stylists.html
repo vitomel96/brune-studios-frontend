@@ -1,0 +1,93 @@
+<mat-card class="barbers-card">
+
+  <div class="header">
+    <div>
+      <h2>Stylists</h2>
+      <span class="subtitle">Gestiona tu equipo creativo de estilismo y belleza</span>
+    </div>
+
+    <button mat-raised-button color="primary" (click)="agregarStylist()">
+      <mat-icon>add</mat-icon>
+      Anadir stylist
+    </button>
+  </div>
+
+  <div class="loading" *ngIf="isLoading">
+    <mat-spinner diameter="40"></mat-spinner>
+  </div>
+
+  <div class="error" *ngIf="errorMessage">
+    {{ errorMessage }}
+  </div>
+
+  <div class="barbers-grid" *ngIf="!isLoading && !errorMessage">
+    <div class="barber-card" *ngFor="let b of dataSource.data">
+
+      <div class="top">
+        <div class="left">
+          <div class="avatar">
+            {{ (b.name || '?').charAt(0) }}{{ (b.last_name || '?').charAt(0) }}
+            <span class="status-dot" [ngClass]="b.is_active ? 'active' : 'inactive'"></span>
+          </div>
+
+          <div>
+            <h3>{{ b.name }} {{ b.last_name }}</h3>
+          </div>
+        </div>
+
+        <div class="rating">
+          4.8 <span>(120)</span>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div>
+          <span>Citas Hoy</span>
+          <strong>{{ b.appointmentsToday || 0 }}</strong>
+        </div>
+
+        <div>
+          <span>Este Mes</span>
+          <strong>{{ b.appointmentsMonth || 0 }}</strong>
+        </div>
+
+        <div>
+          <span>Ingresos</span>
+          <strong class="money">${{ b.ingress || 0 | currency:'COP ':'symbol' }}</strong>
+        </div>
+
+        <div>
+          <span>Comision</span>
+          <strong class="money">${{ b.monthlyCommission || 0 | currency:'COP ':'symbol' }}</strong>
+        </div>
+      </div>
+
+      <div class="progress">
+        <div class="label">
+          <span>Ocupacion</span>
+          <span>{{ b.ocupation || 0 }}%</span>
+        </div>
+
+        <div class="bar">
+          <div class="fill" [style.width.%]="b.ocupation || 0"></div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button mat-stroked-button (click)="editar(b)">
+          Editar
+        </button>
+
+        <button mat-stroked-button (click)="verAgenda(b)">
+          Ver agenda
+        </button>
+
+        <button mat-raised-button color="primary" (click)="asignarCita(b)">
+          Nueva cita
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+</mat-card>

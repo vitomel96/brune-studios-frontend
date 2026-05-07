@@ -1,0 +1,75 @@
+<div class="login-wrapper">
+
+  <div class="login-card">
+
+    <div class="login-left">
+      <h2>Panel Administrativo</h2>
+      <p>
+        Gestiona citas, equipo, clientes y servicios
+        desde un solo lugar.
+      </p>
+
+      <div class="features">
+        <div>Gestion de citas</div>
+        <div>Control de horarios</div>
+        <div>Reportes y metricas</div>
+      </div>
+    </div>
+
+    <div class="login-right">
+
+      <h3>Bienvenido</h3>
+      <p class="subtitle">Ingresa tus credenciales</p>
+
+      <form (ngSubmit)="onLogin()" novalidate>
+
+        <div class="form-group">
+          <label>Correo</label>
+          <input
+            type="email"
+            placeholder="correo@peluqueria.com"
+            [(ngModel)]="username"
+            name="username"
+            required
+            #usernameInput="ngModel"
+          />
+          <small *ngIf="usernameInput.invalid && usernameInput.touched">
+            El correo es obligatorio
+          </small>
+        </div>
+
+        <div class="form-group">
+          <label>Contrasena</label>
+          <div class="password-wrapper">
+            <input
+              [type]="showPassword ? 'text' : 'password'"
+              [(ngModel)]="password"
+              name="password"
+              required
+              #passwordInput="ngModel"
+            />
+            <span (click)="togglePasswordVisibility()">
+              {{ showPassword ? 'Ocultar' : 'Ver' }}
+            </span>
+          </div>
+          <small *ngIf="passwordInput.invalid && passwordInput.touched">
+            La contrasena es obligatoria
+          </small>
+        </div>
+
+        <p class="error" *ngIf="loginError">{{ loginError }}</p>
+
+        <button
+          type="submit"
+          [disabled]="!usernameInput.valid || !password"
+        >
+          Iniciar sesion
+        </button>
+
+      </form>
+
+    </div>
+
+  </div>
+
+</div>

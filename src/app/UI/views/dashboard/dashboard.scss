@@ -1,0 +1,149 @@
+.dashboard-page {
+  padding: 24px;
+  min-height: 100vh;
+}
+
+.dashboard-header h1 {
+  font-size: 40px;
+  font-weight: 800;
+  margin: 0;
+  color: var(--text-strong);
+}
+
+.dashboard-header p {
+  margin-top: 8px;
+  color: var(--text-soft);
+  font-size: 15px;
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 18px;
+  margin-top: 24px;
+}
+
+.kpi-card {
+  padding: 24px;
+  border-radius: 24px;
+  border: 1px solid rgba(181, 106, 106, 0.12);
+  position: relative;
+  overflow: hidden;
+}
+
+.kpi-card::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 6px;
+  border-radius: 24px 0 0 24px;
+}
+
+.blue::before { background: #d6947b; }
+.purple::before { background: #b56a6a; }
+.green::before { background: #7f8f7a; }
+.orange::before { background: #8f6b58; }
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--text-soft);
+}
+
+.number {
+  font-size: 46px;
+  font-weight: 800;
+  margin: 18px 0 8px;
+  color: var(--text-strong);
+}
+
+.kpi-card small {
+  color: var(--success-color);
+  font-weight: 600;
+}
+
+.charts-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-top: 22px;
+}
+
+.panel-card {
+  padding: 24px;
+  border-radius: 24px;
+  border: 1px solid rgba(181, 106, 106, 0.12);
+}
+
+.panel-header h3 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text-strong);
+}
+
+.panel-header span {
+  color: var(--text-soft);
+  font-size: 14px;
+}
+
+.list-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px;
+  border-radius: 18px;
+  background: rgba(246, 236, 228, 0.62);
+  margin-top: 14px;
+}
+
+.avatar {
+  width: 46px;
+  height: 46px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+
+.orange-bg {
+  background: linear-gradient(135deg, #8f6b58, #b56a6a);
+}
+
+.info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.info small {
+  color: var(--text-soft);
+}
+
+.right {
+  text-align: right;
+}
+
+.green-text {
+  color: var(--success-color);
+  font-weight: 800;
+}
+
+@media (max-width: 900px) {
+  .charts-grid {
+    grid-template-columns: 1fr;
+    overflow-x: auto;
+  }
+
+  .dashboard-header h1 {
+    font-size: 30px;
+  }
+
+  .number {
+    font-size: 34px;
+  }
+}

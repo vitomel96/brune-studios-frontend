@@ -1,0 +1,101 @@
+<div class="page-container">
+  <div class="header">
+    <div>
+      <h2 style="margin-bottom: 10px">Citas</h2>
+      <p>Gestiona activas, en proceso y pendientes de cierre</p>
+    </div>
+
+    <div class="header-actions">
+      <a mat-stroked-button routerLink="/internal/citas/calendario">
+        <mat-icon>calendar_month</mat-icon>
+        Ver Calendario
+      </a>
+
+      <a mat-stroked-button routerLink="/internal/citas/historial">
+        <mat-icon>history</mat-icon>
+        Ver Historial
+      </a>
+
+      <button mat-raised-button color="primary" (click)="abrirNuevaCita()">
+        <mat-icon>add</mat-icon>
+        Nueva Cita
+      </button>
+    </div>
+  </div>
+
+  <div class="search-bar">
+    <mat-icon>search</mat-icon>
+    <input
+      type="text"
+      [value]="searchTerm"
+      (input)="onSearch($any($event.target).value)"
+      placeholder="Buscar por cliente o stylist" />
+  </div>
+
+  <div class="appointments">
+    <div class="appointment-card" *ngFor="let c of dataSource.data">
+      <div class="time-box">
+        <span>Hora</span>
+        <strong>{{ formatHour(c.hour) }}</strong>
+      </div>
+
+      <div class="info">
+        <div class="top">
+          <h3>{{ c.client.name }} {{ c.client.last_name }}</h3>
+
+          <span
+            class="status"
+            [ngClass]="{
+              'confirmada': c.status === appointentStatus.CONFIRMED,
+              'finalizada': c.status === appointentStatus.COMPLETED,
+              'pendiente': c.status === appointentStatus.PENDING,
+              'pendiente-cierre': c.status === appointentStatus.PENDING_CLOSURE,
+              'cancelada': c.status === appointentStatus.CANCELLED
+            }">
+            {{ getStatusLabel(c.status) }}
+          </span>
+        </div>
+
+        <p>{{ c.service.name }}</p>
+        <small>
+          Estilista: {{ (c.stylist || c.barber).name }} {{ (c.stylist || c.barber).last_name }}
+        </small>
+
+        <div class="detail-row">
+          <span>Fecha: {{ formatDate(c.date) }}</span>
+          <span>Telefono: {{ c.client.phone || 'No registrado' }}</span>
+          <span>Duracion: {{ c.duration }} min</span>
+          <span>Precio: ${{ c.price | number:'1.0-0' }}</span>
+        </div>
+
+        <small *ngIf="c.notes">Nota: {{ c.notes }}</small>
+      </div>
+
+      <div class="actions">
+        <button mat-stroked-button color="primary" (click)="openDetail(c)">
+          Ver Detalles
+        </button>
+
+        <button
+          *ngIf="c.status !== appointentStatus.PENDING_CLOSURE"
+          mat-stroked-button
+          color="primary"
+          (click)="cambiarEstado(c, appointentStatus.PENDING_CLOSURE)">
+          Pasar a cierre
+        </button>
+
+        <button
+          *ngIf="c.status === appointentStatus.PENDING_CLOSURE"
+          mat-stroked-button
+          color="primary"
+          (click)="openDetail(c)">
+          Cerrar
+        </button>
+
+        <button mat-icon-button color="warn" (click)="cambiarEstado(c, appointentStatus.CANCELLED)">
+          <mat-icon>cancel</mat-icon>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,37 @@
+<div class="specializations-container">
+  <div class="header">
+    <div>
+      <h2>Especializaciones</h2>
+      <p class="subtitle">Gestiona habilidades tecnicas como color, mechas o keratina</p>
+    </div>
+
+    <button mat-raised-button color="primary" (click)="openCreateDialog()">
+      <mat-icon>add</mat-icon>
+      Nueva especializacion
+    </button>
+  </div>
+
+  <div class="specializations-grid">
+    <div class="specialization-card" *ngFor="let specialization of specializations">
+      <div class="top">
+        <div>
+          <h3>{{ specialization.name }}</h3>
+          <span class="desc">Especialidad profesional</span>
+        </div>
+
+        <button mat-icon-button color="primary" (click)="openEditDialog(specialization)">
+          <mat-icon>build</mat-icon>
+        </button>
+      </div>
+
+      <div class="actions">
+        <button mat-stroked-button (click)="openEditDialog(specialization)">
+          Editar
+        </button>
+        <button mat-stroked-button color="warn" (click)="deleteSpecialization(specialization)">
+          Desactivar
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

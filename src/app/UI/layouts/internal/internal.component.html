@@ -1,0 +1,106 @@
+<mat-sidenav-container class="layout">
+
+  <mat-sidenav
+    #sidenav
+    class="sidenav"
+    [mode]="isDesktop ? 'side' : 'over'"
+    [opened]="isDesktop">
+
+    <div class="brand">
+      <mat-icon class="logo">content_cut</mat-icon>
+
+      <div class="brand-text">
+        <span class="title">Brune Studios</span>
+        <span class="subtitle">Panel de control</span>
+      </div>
+    </div>
+
+    <mat-nav-list>
+
+      <a class="nav-item" mat-list-item routerLink="/internal/inicio" routerLinkActive="active" (click)="!isDesktop && sidenav.close()">
+        <div style="display: flex;">
+          <mat-icon>dashboard</mat-icon>
+          <span>Dashboard</span>
+        </div>
+      </a>
+
+      <a class="nav-item" mat-list-item routerLink="/internal/citas" routerLinkActive="active" (click)="!isDesktop && sidenav.close()">
+        <div style="display: flex;">
+          <mat-icon>event</mat-icon>
+          <span>Citas</span>
+        </div>
+      </a>
+
+      <a class="nav-item" mat-list-item routerLink="/internal/clientes" routerLinkActive="active" (click)="!isDesktop && sidenav.close()">
+        <div style="display: flex;">
+          <mat-icon>group</mat-icon>
+          <span>Clientes</span>
+        </div>
+      </a>
+
+      <a class="nav-item" mat-list-item routerLink="/internal/stylists" routerLinkActive="active" (click)="!isDesktop && sidenav.close()">
+        <div style="display: flex;">
+          <mat-icon>content_cut</mat-icon>
+          <span>Stylists</span>
+        </div>
+      </a>
+
+      <a class="nav-item" mat-list-item routerLink="/internal/servicios" routerLinkActive="active" (click)="!isDesktop && sidenav.close()">
+        <div style="display: flex;">
+          <mat-icon>build</mat-icon>
+          <span>Servicios</span>
+        </div>
+      </a>
+
+      <a class="nav-item" mat-list-item routerLink="/internal/especializaciones" routerLinkActive="active" (click)="!isDesktop && sidenav.close()">
+        <div style="display: flex;">
+          <mat-icon>auto_awesome</mat-icon>
+          <span>Especializaciones</span>
+        </div>
+      </a>
+
+      <a class="nav-item" mat-list-item routerLink="/internal/premios" routerLinkActive="active" (click)="!isDesktop && sidenav.close()">
+        <div style="display: flex;">
+          <mat-icon>redeem</mat-icon>
+          <span>Premios</span>
+        </div>
+      </a>
+
+      <a class="nav-item" mat-list-item (click)="logout()">
+        <div style="display: flex;">
+          <mat-icon>logout</mat-icon>
+          <span>Logout</span>
+        </div>
+      </a>
+
+    </mat-nav-list>
+
+  </mat-sidenav>
+
+  <mat-sidenav-content>
+
+    <mat-toolbar class="toolbar">
+      <button
+        mat-icon-button
+        class="menu-btn"
+        (click)="sidenav.toggle()">
+        <mat-icon>menu</mat-icon>
+      </button>
+
+      <div class="user-info">
+        <span class="name">{{ user?.user?.name }}</span>
+        <span class="email">{{ user?.user?.email }}</span>
+      </div>
+
+      <div class="avatar">
+        {{ getInitial() }}
+      </div>
+    </mat-toolbar>
+
+    <div class="content">
+      <router-outlet></router-outlet>
+    </div>
+
+  </mat-sidenav-content>
+
+</mat-sidenav-container>
